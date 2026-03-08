@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* TipTap Editor */
+.tiptap-editor {
+  outline: none;
+  min-height: 100%;
+  padding: 2rem 2.5rem;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #c8c4bc;
+  caret-color: #FF6B4A;
+}
+.tiptap-editor > * + * { margin-top: 0.5em; }
+
+.tiptap-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #444;
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+.tiptap-editor h1 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #f0ede8;
+  line-height: 1.5;
+  margin-top: 1.5em;
+  margin-bottom: 0.3em;
+}
+.tiptap-editor h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e8e4dc;
+  line-height: 1.5;
+  margin-top: 1.2em;
+  margin-bottom: 0.2em;
+}
+.tiptap-editor h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #d0ccc4;
+  line-height: 1.5;
+  margin-top: 1em;
+  margin-bottom: 0.2em;
+}
+.tiptap-editor p { color: #9a968e; margin-bottom: 0.15em; }
+.tiptap-editor strong { color: #e0dcd4; font-weight: 600; }
+.tiptap-editor em { color: #b0aca4; }
+
+.tiptap-editor blockquote {
+  border-left: 3px solid #FF6B4A;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  background: rgba(255, 107, 74, 0.04);
+  border-radius: 0 8px 8px 0;
+}
+.tiptap-editor blockquote p { color: #c8c4bc; font-weight: 500; }
+
+.tiptap-editor ul { padding-left: 1.2em; margin: 0.5em 0; }
+.tiptap-editor ul li { color: #9a968e; margin-bottom: 0.2em; }
+.tiptap-editor ul li::marker { color: #FF6B4A; }
+
+.tiptap-editor hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, #FF6B4A 0%, transparent 60%);
+  margin: 1.5em 0;
+  opacity: 0.4;
+}
+
+.tiptap-editor ::selection { background: rgba(255, 107, 74, 0.2); }
