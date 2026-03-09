@@ -4,7 +4,6 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 
-
 interface EditorProps {
   initialContent: string;
   onUpdate: (json: any) => void;
@@ -27,23 +26,22 @@ export default function Editor({ initialContent, onUpdate }: EditorProps) {
     ],
     content: markdownToHTML(initialContent),
     editorProps: {
-      attributes: {
-        class: "tiptap-editor",
-      },
+      attributes: { class: "tiptap-editor" },
     },
     onUpdate: ({ editor }) => {
       onUpdate(editor.getJSON());
     },
   });
 
-  // Toolbar keyboard shortcuts are built-in with StarterKit
-
   if (!editor) return null;
 
   return (
     <div className="flex flex-col h-full">
       {/* Toolbar */}
-      <div className="flex items-center gap-1 px-4 py-2 border-b border-white/[0.04] bg-white/[0.01]">
+      <div
+        className="flex items-center gap-1 px-4 py-2 flex-shrink-0"
+        style={{ borderBottom: "1px solid var(--app-border)" }}
+      >
         <ToolbarBtn
           active={editor.isActive("heading", { level: 1 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
@@ -58,7 +56,7 @@ export default function Editor({ initialContent, onUpdate }: EditorProps) {
         >
           H2
         </ToolbarBtn>
-        <div className="w-px h-4 bg-white/[0.06] mx-1" />
+        <Divider />
         <ToolbarBtn
           active={editor.isActive("bold")}
           onClick={() => editor.chain().focus().toggleBold().run()}
@@ -73,7 +71,7 @@ export default function Editor({ initialContent, onUpdate }: EditorProps) {
         >
           <span className="italic">I</span>
         </ToolbarBtn>
-        <div className="w-px h-4 bg-white/[0.06] mx-1" />
+        <Divider />
         <ToolbarBtn
           active={editor.isActive("blockquote")}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
@@ -86,9 +84,9 @@ export default function Editor({ initialContent, onUpdate }: EditorProps) {
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           title="列表"
         >
-          •  ─
+          • ─
         </ToolbarBtn>
-        <div className="w-px h-4 bg-white/[0.06] mx-1" />
+        <Divider />
         <ToolbarBtn
           active={false}
           onClick={() => editor.chain().focus().setHorizontalRule().run()}
@@ -99,11 +97,20 @@ export default function Editor({ initialContent, onUpdate }: EditorProps) {
         </ToolbarBtn>
       </div>
 
-      {/* Editor */}
+      {/* Editor content */}
       <div className="flex-1 overflow-y-auto">
         <EditorContent editor={editor} />
       </div>
     </div>
+  );
+}
+
+function Divider() {
+  return (
+    <div
+      className="w-px h-4 mx-1 flex-shrink-0"
+      style={{ background: "var(--app-border)" }}
+    />
   );
 }
 
@@ -120,19 +127,35 @@ function ToolbarBtn({
   title: string;
   accent?: boolean;
 }) {
+  const base = "px-2.5 py-1 rounded-md text-xs font-medium transition-all";
+
+  if (accent) {
+    return (
+      <button
+        onClick={onClick}
+        title={title}
+        className={base}
+        style={{
+          background: "var(--app-hover)",
+          color: "var(--app-text-secondary)",
+          border: "1px solid var(--app-border)",
+        }}
+      >
+        {children}
+      </button>
+    );
+  }
+
   return (
     <button
       onClick={onClick}
       title={title}
-      className={`
-        px-2.5 py-1 rounded-md text-xs font-medium transition-all
-        ${active
-          ? "bg-white/[0.12] text-white"
-          : accent
-            ? "bg-[#FF6B4A]/10 text-[#FF6B4A] hover:bg-[#FF6B4A]/20"
-            : "text-[#666] hover:text-[#aaa] hover:bg-white/[0.04]"
-        }
-      `}
+      className={base}
+      style={{
+        background: active ? "var(--app-active)" : "transparent",
+        color: active ? "var(--app-text)" : "var(--app-text-dim)",
+        border: `1px solid ${active ? "var(--app-border-hover)" : "transparent"}`,
+      }}
     >
       {children}
     </button>

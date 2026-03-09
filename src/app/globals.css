@@ -8,6 +8,74 @@
   --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Noto Serif SC', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── App UI (Light) ── */
+  --app-bg:             #f6f6f6;
+  --app-panel:          #ffffff;
+  --app-header:         #fafafa;
+  --app-border:         rgba(0,0,0,0.07);
+  --app-border-hover:   rgba(0,0,0,0.14);
+  --app-text:           #1a1a1a;
+  --app-text-secondary: #666666;
+  --app-text-dim:       #b0b0b0;
+  --app-hover:          rgba(0,0,0,0.04);
+  --app-active:         rgba(0,0,0,0.08);
+  --app-code-bg:        rgba(0,0,0,0.05);
+  --app-code-text:      #555555;
+  --scrollbar-thumb:    rgba(0,0,0,0.12);
+  --scrollbar-hover:    rgba(0,0,0,0.2);
+
+  /* ── Editor Typography (Light · Notion-like) ── */
+  --ed-h1:              #111111;
+  --ed-h2:              #222222;
+  --ed-h3:              #404040;
+  --ed-body:            #505050;
+  --ed-strong:          #111111;
+  --ed-em:              #606060;
+  --ed-quote-border:    #c8c8c8;
+  --ed-quote-bg:        rgba(0,0,0,0.02);
+  --ed-quote-text:      #333333;
+  --ed-list:            #505050;
+  --ed-list-marker:     #b8b8b8;
+  --ed-hr:              linear-gradient(90deg, #d0d0d0 0%, transparent 60%);
+  --ed-caret:           #111111;
+  --ed-placeholder:     #c8c8c8;
+  --ed-selection:       rgba(0,0,0,0.08);
+}
+
+.dark {
+  /* ── App UI (Dark) ── */
+  --app-bg:             #0a0a0a;
+  --app-panel:          #111111;
+  --app-header:         #0d0d0d;
+  --app-border:         rgba(255,255,255,0.06);
+  --app-border-hover:   rgba(255,255,255,0.12);
+  --app-text:           #f0f0f0;
+  --app-text-secondary: #888888;
+  --app-text-dim:       #444444;
+  --app-hover:          rgba(255,255,255,0.04);
+  --app-active:         rgba(255,255,255,0.1);
+  --app-code-bg:        rgba(255,255,255,0.06);
+  --app-code-text:      #909090;
+  --scrollbar-thumb:    rgba(255,255,255,0.08);
+  --scrollbar-hover:    rgba(255,255,255,0.15);
+
+  /* ── Editor Typography (Dark · Notion-like) ── */
+  --ed-h1:              #f2f2f2;
+  --ed-h2:              #d8d8d8;
+  --ed-h3:              #b4b4b4;
+  --ed-body:            #909090;
+  --ed-strong:          #ebebeb;
+  --ed-em:              #a8a8a8;
+  --ed-quote-border:    #505050;
+  --ed-quote-bg:        rgba(255,255,255,0.025);
+  --ed-quote-text:      #c0c0c0;
+  --ed-list:            #909090;
+  --ed-list-marker:     #606060;
+  --ed-hr:              linear-gradient(90deg, #505050 0%, transparent 60%);
+  --ed-caret:           #f0f0f0;
+  --ed-placeholder:     #333333;
+  --ed-selection:       rgba(255,255,255,0.08);
 }
 
 * {
@@ -17,30 +85,32 @@
 
 body {
   font-family: var(--font-sans);
-  background: #0a0a0c;
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
 
-/* TipTap Editor */
+/* ─── TipTap Editor ─── */
 .tiptap-editor {
   outline: none;
   min-height: 100%;
   padding: 2rem 2.5rem;
   font-size: 15px;
   line-height: 1.9;
-  color: #c8c4bc;
-  caret-color: #FF6B4A;
+  color: var(--ed-body);
+  caret-color: var(--ed-caret);
 }
 .tiptap-editor > * + * { margin-top: 0.5em; }
 
 .tiptap-editor p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
-  color: #444;
+  color: var(--ed-placeholder);
   pointer-events: none;
   height: 0;
   font-style: italic;
@@ -50,16 +120,17 @@ body {
   font-family: var(--font-serif);
   font-size: 1.75rem;
   font-weight: 900;
-  color: #f0ede8;
+  color: var(--ed-h1);
   line-height: 1.5;
   margin-top: 1.5em;
   margin-bottom: 0.3em;
+  letter-spacing: -0.01em;
 }
 .tiptap-editor h2 {
   font-family: var(--font-serif);
   font-size: 1.3rem;
   font-weight: 700;
-  color: #e8e4dc;
+  color: var(--ed-h2);
   line-height: 1.5;
   margin-top: 1.2em;
   margin-bottom: 0.2em;
@@ -67,34 +138,33 @@ body {
 .tiptap-editor h3 {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #d0ccc4;
+  color: var(--ed-h3);
   line-height: 1.5;
   margin-top: 1em;
   margin-bottom: 0.2em;
 }
-.tiptap-editor p { color: #9a968e; margin-bottom: 0.15em; }
-.tiptap-editor strong { color: #e0dcd4; font-weight: 600; }
-.tiptap-editor em { color: #b0aca4; }
+.tiptap-editor p    { color: var(--ed-body); margin-bottom: 0.15em; }
+.tiptap-editor strong { color: var(--ed-strong); font-weight: 600; }
+.tiptap-editor em   { color: var(--ed-em); }
 
 .tiptap-editor blockquote {
-  border-left: 3px solid #FF6B4A;
+  border-left: 2px solid var(--ed-quote-border);
   padding: 0.6em 1em;
   margin: 0.8em 0;
-  background: rgba(255, 107, 74, 0.04);
+  background: var(--ed-quote-bg);
   border-radius: 0 8px 8px 0;
 }
-.tiptap-editor blockquote p { color: #c8c4bc; font-weight: 500; }
+.tiptap-editor blockquote p { color: var(--ed-quote-text); font-weight: 500; }
 
 .tiptap-editor ul { padding-left: 1.2em; margin: 0.5em 0; }
-.tiptap-editor ul li { color: #9a968e; margin-bottom: 0.2em; }
-.tiptap-editor ul li::marker { color: #FF6B4A; }
+.tiptap-editor ul li { color: var(--ed-list); margin-bottom: 0.2em; }
+.tiptap-editor ul li::marker { color: var(--ed-list-marker); }
 
 .tiptap-editor hr {
   border: none;
-  height: 2px;
-  background: linear-gradient(90deg, #FF6B4A 0%, transparent 60%);
+  height: 1px;
+  background: var(--ed-hr);
   margin: 1.5em 0;
-  opacity: 0.4;
 }
 
-.tiptap-editor ::selection { background: rgba(255, 107, 74, 0.2); }
+.tiptap-editor ::selection { background: var(--ed-selection); }

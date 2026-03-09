@@ -2,20 +2,30 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Slide, renderInline } from "../lib/parser";
-import { Theme } from "../lib/themes";
+import { Theme, THEMES, ThemeKey } from "../lib/themes";
 
 interface CardPreviewProps {
   slides: Slide[];
   theme: Theme;
+  themeKey: ThemeKey;
+  onThemeChange: (key: ThemeKey) => void;
+  isDark: boolean;
+  onDarkToggle: () => void;
 }
 
-export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
+export default function CardPreview({
+  slides,
+  theme: t,
+  themeKey,
+  onThemeChange,
+  isDark,
+  onDarkToggle,
+}: CardPreviewProps) {
   const [current, setCurrent] = useState(0);
   const touchRef = useRef({ x: 0, y: 0 });
   const wheelCooldown = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Clamp current to valid range
   useEffect(() => {
     if (current >= slides.length) setCurrent(Math.max(0, slides.length - 1));
   }, [slides.length, current]);
@@ -55,7 +65,10 @@ export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
 
   if (slides.length === 0) {
     return (
-      <div className="flex-1 flex items-center justify-center text-[#444] text-sm">
+      <div
+        className="flex-1 flex items-center justify-center text-sm"
+        style={{ color: "var(--app-text-dim)" }}
+      >
         在左边编辑器写内容，用分页线分隔卡片
       </div>
     );
@@ -67,18 +80,66 @@ export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
       className="flex-1 flex items-center justify-center relative overflow-hidden"
       style={{ background: t.bg, transition: "background 0.5s ease" }}
       onTouchStart={(e) => {
-        touchRef.current = {
-          x: e.touches[0].clientX,
-          y: e.touches[0].clientY,
-        };
+        touchRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }}
       onTouchEnd={(e) => {
         const dx = e.changedTouches[0].clientX - touchRef.current.x;
         const dy = e.changedTouches[0].clientY - touchRef.current.y;
-        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40)
-          go(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
+      {/* ── Reverse Controls (top-right) ── */}
+      <div className="absolute top-4 right-4 z-50 flex items-center gap-2">
+        {/* Theme swatches */}
+        {Object.entries(THEMES).map(([key, val]) => (
+          <button
+            key={key}
+            onClick={() => onThemeChange(key as ThemeKey)}
+            title={val.name}
+            className="transition-all duration-200"
+            style={{
+              width: 20,
+              height: 20,
+              borderRadius: 6,
+              background: val.bg,
+              border: themeKey === key
+                ? `2px solid ${val.accent}`
+                : `2px solid rgba(255,255,255,0.15)`,
+              transform: themeKey === key ? "scale(1.2)" : "scale(1)",
+              boxShadow: themeKey === key ? `0 0 0 1px ${val.accent}44` : "none",
+              overflow: "hidden",
+              position: "relative",
+            }}
+          >
+            <div
+              className="absolute bottom-0 left-0 right-0"
+              style={{ height: "40%", background: val.topBar }}
+            />
+          </button>
+        ))}
+
+        {/* Divider */}
+        <div
+          className="w-px h-4"
+          style={{ background: "rgba(255,255,255,0.15)" }}
+        />
+
+        {/* Dark/light toggle */}
+        <button
+          onClick={onDarkToggle}
+          title={isDark ? "亮色模式" : "暗色模式"}
+          className="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all"
+          style={{
+            background: "rgba(0,0,0,0.25)",
+            backdropFilter: "blur(8px)",
+            border: "1px solid rgba(255,255,255,0.12)",
+            color: "rgba(255,255,255,0.7)",
+          }}
+        >
+          {isDark ? "☀" : "☾"}
+        </button>
+      </div>
+
       {/* Cards */}
       {slides.map((slide, i) => {
         const diff = i - current;
@@ -114,10 +175,10 @@ export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
                 color: t.textPrimary,
               }}
             >
-              {/* Top bar */}
+              {/* Top accent bar */}
               <div
                 className="absolute top-0 left-0 right-0"
-                style={{ height: 3, background: t.topBar, opacity: 0.8 }}
+                style={{ height: 3, background: t.topBar, opacity: 0.85 }}
               />
               <SlideContent slide={slide} theme={t} />
             </div>
@@ -127,9 +188,7 @@ export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
 
       {/* Navigation */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 z-50">
-        <NavBtn onClick={() => go(-1)} theme={t}>
-          ‹
-        </NavBtn>
+        <NavBtn onClick={() => go(-1)} theme={t}>‹</NavBtn>
         <div className="flex gap-1.5">
           {slides.map((_, i) => (
             <div
@@ -151,9 +210,7 @@ export default function CardPreview({ slides, theme: t }: CardPreviewProps) {
         >
           {current + 1}/{slides.length}
         </span>
-        <NavBtn onClick={() => go(1)} theme={t}>
-          ›
-        </NavBtn>
+        <NavBtn onClick={() => go(1)} theme={t}>›</NavBtn>
       </div>
     </div>
   );
@@ -234,7 +291,7 @@ function SlideContent({ slide, theme: t }: { slide: Slide; theme: Theme }) {
       <div className="flex flex-col items-center justify-center flex-1 text-center">
         {slide.sectionLabel && (
           <div
-            className="text-[11px] mb-5 text-center"
+            className="text-[11px] mb-5"
             style={{ letterSpacing: 3, color: t.textDim }}
           >
             {slide.sectionLabel}
